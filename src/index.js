@@ -1,6 +1,7 @@
-const data1 = fetch("https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/London,UK?key=YOUR_API_KEY");
+import { WeatherInfo } from "./weather.js";
 
-data1
-  .then((response) => response.json())
-  .then((data) => console.log(data))
-  .catch((error) => console.error(error));
+const location = prompt("Enter the location");
+const weather1 = new WeatherInfo(location);
+await weather1.getData();
+
+console.log([weather1.location, weather1.condition, weather1.temperature]);
