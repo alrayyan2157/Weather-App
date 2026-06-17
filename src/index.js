@@ -1,5 +1,6 @@
 import { WeatherInfo } from "./weather.js";
 import { createForm } from "./form.js";
+import { createInfo } from "./infoUI.js";
 
 createForm();
 
@@ -12,7 +13,7 @@ form.addEventListener('submit', async (e) => {
     if (location){
     const weather1 = new WeatherInfo(location);
     await weather1.getData();
-    console.log([weather1.location, weather1.condition, weather1.temperature]);
+    createInfo(weather1.location, weather1.temperature, weather1.condition);
     } else {
         console.log("Please enter a location first!");
     }
