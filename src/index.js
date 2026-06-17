@@ -1,6 +1,7 @@
 import { WeatherInfo } from "./weather.js";
 import { createForm } from "./form.js";
 import { createInfo } from "./infoUI.js";
+import "./styles.css";
 
 createForm();
 
